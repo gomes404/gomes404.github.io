@@ -5,7 +5,7 @@
     document.body.append(host);
     const root = host.attachShadow({mode:'open'});
     root.innerHTML = `
-        <link rel="stylesheet" href="guide.css">
+        <link rel="stylesheet" href="guide.css?v=c194e16698">
         <button class="primary" id="ask-dex" aria-controls="guide" aria-expanded="false">✦ Ask Dex</button>
         <section id="guide" aria-label="Dex portfolio guide" hidden>
             <header><strong>Dex<span>.</span> Portfolio guide</strong>
