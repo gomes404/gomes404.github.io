@@ -19,143 +19,185 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ricardo Gomes - Portfolio</title>
-    <link rel="icon" type="image/x-icon" href="Images\Ricardo-Gomes.jpeg">
-    <link href="style.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+    <title>Ricardo Gomes | Personal projects</title>
+    <meta name="description" content="Ricardo Gomes’s personal software projects, including Dex, UK Tax Tracker and Forever Navigator, a Lua add-on for WoW Forever.">
+    <link rel="icon" type="image/jpeg" href="Images/Ricardo-Gomes.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <script defer src="guide.js"></script>
 </head>
-<body>
-        <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PKR2K8XW"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <div class="hero-background"></div>
-    <header class="sticky-header">
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+<body id="top">
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PKR2K8XW" height="0" width="0" hidden title="Google Tag Manager"></iframe></noscript>
+    <header>
+        <nav aria-label="Main">
+            <a class="logo" href="#top" aria-label="Ricardo Gomes home">RG<span>.</span></a>
+            <a href="#projects">Projects</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a class="outline" href="#contact">Contact ↗</a>
         </nav>
     </header>
-
     <main>
-        <section id="home" class="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <div class="hero-image">
-                        <img src="Images\Ricardo-Gomes.jpeg" alt="Ricardo Gomes">
-                    </div>
-                    <div class="hero-text">
-                        <h1 class="hero-title">Ricardo Gomes</h1>
-                        <p class="hero-subtitle">Software Developer</p>
-                        <div class="socials">
-                            <a href="https://github.com/gomes404" target="_blank"><img src="Images/github.png" alt="GitHub"></a>
-                            <a href="https://www.linkedin.com/in/ricardogomes404/" target="_blank"><img src="Images/linkedin.png" alt="LinkedIn"></a>
-                        </div>
+        <section class="hero">
+            <div>
+                <small>Hi, I’m</small>
+                <h1>Ricardo<br>Gomes<span>.</span></h1>
+                <p>I’m working towards my first job in software development. In my spare time, I write code to see if I can get an idea to work.</p>
+                <div class="links">
+                    <a class="button" href="#projects">View projects ↓</a>
+                    <a href="https://github.com/gomes404">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/ricardogomes404/">LinkedIn ↗</a>
+                </div>
+            </div>
+            <figure aria-hidden="true">
+                <canvas width="960" height="960"></canvas>
+                <figcaption>FIG. 01 &nbsp; / &nbsp; TORUS KNOT</figcaption>
+            </figure>
+        </section>
+        <section id="projects">
+            <small>01 / Projects</small>
+            <h2>What I’ve been working on</h2>
+            <div class="grid">
+                <article>
+                    <small>Private project · In development</small>
+                    <h3>Dex</h3>
+                    <p>Dex is an AI companion designed to keep its identity and memories across devices. A computer, a phone and a pair of smart glasses could each give the same companion a different way to perceive and interact with the world.</p>
+                    <p>The goal is for Dex to learn from its surroundings and decide which memories still matter. It would condense the rest to save space, keeping enough context to revisit them later.</p>
+                    <ul class="technologies" aria-label="Technologies used in Dex">
+                        <li>Python</li>
+                        <li>SQLite</li>
+                        <li>sounddevice</li>
+                        <li>NumPy</li>
+                        <li>faster-whisper</li>
+                        <li>pyttsx3</li>
+                        <li>pytest</li>
+                    </ul>
+                    <a href="dex.html">Explore Dex →</a>
+                </article>
+                <article>
+                    <small>Work in progress</small>
+                    <h3>UK Tax Tracker</h3>
+                    <p>A desktop app that helps UK sole traders track income and expenses, estimate how much to set aside for tax and plan ahead with a 12-week cash flow forecast.</p>
+                    <p>Mark an invoice as paid and the app automatically records the income. You can upload receipt photos, but automatic data extraction is still in development.</p>
+                    <ul class="technologies" aria-label="Technologies used in UK Tax Tracker">
+                        <li>Electron</li>
+                        <li>JavaScript</li>
+                        <li>Node.js</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                    </ul>
+                    <a href="uk-tax-tracker.html">Explore UK Tax Tracker →</a>
+                </article>
+                <article>
+                    <small>Game add-on · In development</small>
+                    <h3>Forever Navigator</h3>
+                    <p>A Lua add-on for WoW Forever that helps players decide where to go next. It groups active quest objectives by area and separates them from quests ready to hand in.</p>
+                    <p>One challenge is knowing when to leave a stop off the route. A quest can have a zone name without a reliable position on the map.</p>
+                    <ul class="technologies" aria-label="Technologies used in Forever Navigator">
+                        <li>Lua</li>
+                        <li>WoW API</li>
+                        <li>QuestieDB</li>
+                    </ul>
+                    <a href="forever-navigator.html">Explore Forever Navigator →</a>
+                </article>
+            </div>
+        </section>
+        <section class="grid" id="about">
+            <div>
+                <small>02 / About</small>
+                <h2>About me</h2>
+                <p>As a kid, I took my computer apart to see what each piece did. Taking it apart was easy. Getting it working again took a fair bit of trial and error.</p>
+                <p>I still learn that way. In one of my first projects, I tried to build a tool that could recommend PC upgrades. It picked the fastest component every time. The catch? It couldn’t tell whether that part would work with the rest of the computer.</p>
+                <p>These days I fit coding around my shifts at Bristol Airport. I’m looking for a junior or trainee role where I can learn from other developers and work across the full stack.</p>
+            </div>
+            <dl class="profile">
+                <dt>Most comfortable with</dt>
+                <dd><ul class="technologies">
+                    <li>JavaScript</li><li>Python</li><li>React</li><li>Angular</li>
+                </ul></dd>
+                <dt>Other technologies I’ve used</dt>
+                <dd>HTML, CSS, TypeScript, Node.js, Express, C#, .NET, Ruby, Lua, MongoDB, MySQL, PostgreSQL, SQLite</dd>
+                <dt>Tools</dt><dd>Git, GitLab, Docker, Google Analytics</dd>
+                <dt>Languages</dt><dd>Portuguese (native) · English (fluent)</dd>
+            </dl>
+        </section>
+        <section id="experience">
+            <small>03 / Work history</small>
+            <h2>Professional experience</h2>
+            <div class="grid role">
+                <div>
+                    <span>Oct 2024 – Present</span>
+                    <h3>Ramp Team Leader</h3>
+                    <p>DHL Supply Chain · Bristol Airport</p>
+                </div>
+                <div>
+                    <p>I lead the ramp team from the moment we prepare for an aircraft’s arrival until it’s ready to leave. I work with turnaround agents to keep everyone up to date when plans change.</p>
+                    <p>My team also comes to me with questions about training and safety. When we’re working to a tight deadline, I need to explain what’s changed, who’s doing what and which checks still need to happen.</p>
+                </div>
+            </div>
+            <div class="grid role">
+                <div>
+                    <span>Mar 2023 – Oct 2024</span>
+                    <h3>Ramp Agent</h3>
+                    <p>DHL Supply Chain · Bristol Airport</p>
+                </div>
+                <div>
+                    <p>I joined DHL as a Ramp Agent, working on the ground between aircraft arrivals and departures.</p>
+                    <div class="secondment">
+                        <span>Jul 2023 – Mar 2024 · Secondment</span>
+                        <h4>Ramp First Line Manager</h4>
+                        <p>During this temporary assignment, I took on first-line management responsibility for around 70 people.</p>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <section id="about" class="about">
-            <div class="container">
-                <h2>About Me</h2>
-                <p>Hello! I'm Ricardo Gomes, a passionate software developer with a keen interest in creating efficient and innovative solutions. With a strong foundation in both frontend and backend technologies, I strive to build seamless user experiences and robust applications.</p>
-            </div>
-        </section>
-
-        <section id="skills" class="skills">
-            <div class="container">
-                <h2>Skills</h2>
-                <div class="skills-reel-container">
-                    <div class="skills-reel">
-                        <div class="skill-item">
-                            <img src="Images/html5_icon.png" alt="HTML5" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/css3_icon.png" alt="CSS3" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/javascript_icon.png" alt="JavaScript" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/typescript_icon.png" alt="TypeScript" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/ruby_icon.png" alt="Ruby" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/angular_logo.png" alt="Angular" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/c-sharp_logo.png" alt="C#" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/net-framework_icon.png" alt=".NET" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/docker_icon.png" alt="Docker" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/mysql_icon.png" alt="MySQL" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/postgresql_icon.png" alt="PostgreSQL" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/git_icon.png" alt="Git" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/gitlab_icon.png" alt="GitLab" class="skill-icon">
-                        </div>
-                        <div class="skill-item">
-                            <img src="Images/google_analytics_icon.png" alt="Google Analytics" class="skill-icon">
-                        </div>
-                    </div>
+            <div class="grid role">
+                <div>
+                    <span>Apr 2022 – Feb 2023</span>
+                    <h3>Delivery Driver / On-site Manager</h3>
                 </div>
+                <p>Fast UK Parcel</p>
             </div>
-        </section>
-
-        <section id="projects" class="projects">
-            <div class="container">
-                <h2>Projects</h2>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <h3>TaskManager</h3>
-                        <p>A Full stack task management application built with React and Node.js with Express for the backend</p>
-                        <a href="https://github.com/gomes404/TaskManager" target="_blank">View Project</a>
-                    </div>
-                    <div class="project-card">
-                        <h3>Bottleneck Analyzer</h3>
-                        <p>Program built with Python to analyze the bottleneck of the user's computer.</p>
-                        <a href="https://github.com/gomes404/bottlenecker" target="_blank">View Project</a>
-                    </div>
+            <div class="grid role">
+                <div>
+                    <span>Nov 2020 – Apr 2022</span>
+                    <h3>Supervisor</h3>
+                    <p>Nando’s</p>
                 </div>
+                <p>I returned to Nando’s as a Griller in September 2018 and was promoted to Supervisor in November 2020. Working with colleagues of different ages and backgrounds taught me to adapt how I communicated and keep things moving without cutting corners.</p>
+            </div>
+            <a class="outline" id="request-cv" href="#contact">Request my full CV ↓</a>
+        </section>
+        <section id="education">
+            <small>04 / Education</small>
+            <h2>Education &amp; training</h2>
+            <div class="grid">
+                <article>
+                    <small>Sep 2018 – Dec 2020 · Bristol</small>
+                    <h3>BTEC Level 3 in Game Technologies</h3>
+                    <p>I used Blueprints in Unreal Engine to build game logic and worked on 3D modelling.</p>
+                </article>
+                <article>
+                    <small>2011 – 2012 · Lisbon</small>
+                    <h3>Computer Maintenance, Diagnostics and Repairs</h3>
+                    <p>I learned to trace hardware and software faults, repair computers and solder individual components.</p>
+                </article>
             </div>
         </section>
-
-        <section id="contact" class="contact">
-            <div class="container">
-                <h2>Get in Touch</h2>
-                <form action="https://formspree.io/f/xovazprn" method="POST">
-                    <input type="text" name="name" placeholder="Name" required>
-                    <input type="email" name="email" placeholder="Email" required>
-                    <textarea name="message" placeholder="Message" required></textarea>
-                    <button type="submit">Send Message</button>
-                </form>
+        <section class="grid" id="contact">
+            <div>
+                <small>05 / Contact</small>
+                <h2>Get in touch</h2>
+                <p>Interested in a project or have a role in mind? Send me a message. You can also request my full CV here.</p>
             </div>
+            <form action="https://formspree.io/f/xovazprn" method="POST">
+                <label>Name<input name="name" autocomplete="name" required></label>
+                <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                <label>Message<textarea name="message" rows="5" required></textarea></label>
+                <p>Formspree handles your name, email and message so I can reply. Please leave out sensitive details.</p>
+                <button class="button">Send message ↗</button>
+            </form>
         </section>
     </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Ricardo Gomes. All rights reserved.</p>
-        </div>
-    </footer>
-    <script src="script.js"></script>
+    <footer>© Ricardo Gomes <a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

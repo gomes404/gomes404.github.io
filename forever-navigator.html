@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Forever Navigator | Ricardo Gomes</title>
+    <meta name="description" content="How Forever Navigator uses Lua and QuestieDB to organise quest objectives and plan routes in WoW Forever.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project.css">
+    <script defer src="guide.js"></script>
+</head>
+<body id="top">
+    <header>
+        <nav aria-label="Main">
+            <a class="logo" href="index.html" aria-label="Ricardo Gomes home">RG<span>.</span></a>
+            <a href="index.html#projects">← Projects</a>
+            <a class="outline" href="index.html#contact">Contact ↗</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div>
+                <small>Lua add-on · In development</small>
+                <h1 class="navigator-title">Forever<br>Navigator<span>.</span></h1>
+                <p class="lead">Three quests, two stops and a long walk back if you miss one.</p>
+                <p>I’m building Forever Navigator to help players in WoW Forever spot quests they can work on together and decide where to go next.</p>
+                <ul class="technologies" aria-label="Technologies"><li>Lua</li><li>WoW API</li><li>QuestieDB</li></ul>
+                <a class="button" href="#route">Try a route example ↓</a>
+            </div>
+            <figure>
+                <svg viewBox="0 0 480 360" fill="none" role="img" aria-label="Illustrative route from camp to two objectives at the mill, then back to the village to hand in a quest.">
+                    <defs>
+                        <path id="hill" d="M-84 -16Q-30 -98 18 -65T90 15Q98 59 38 70T-61 48Q-110 28 -84 -16Z"/>
+                        <g id="contours" stroke="#406278" opacity=".58">
+                            <use href="#hill"/><use href="#hill" transform="scale(.8)"/>
+                            <use href="#hill" transform="scale(.6)"/><use href="#hill" transform="scale(.4)"/>
+                            <use href="#hill" transform="scale(.2)"/>
+                        </g>
+                    </defs>
+                    <use href="#contours" transform="translate(72 64) scale(1.6)"/>
+                    <use href="#contours" transform="translate(282 318) rotate(-35) scale(1.4)"/>
+                    <use href="#contours" transform="translate(454 76) rotate(65)"/>
+                    <path d="M72 260L238 88L404 214" stroke="#66f6ce" stroke-width="3" stroke-dasharray="6 6"/>
+                    <g fill="#101a27" stroke="#66f6ce" stroke-width="3">
+                        <circle cx="72" cy="260" r="9"/><circle cx="238" cy="88" r="13"/><circle cx="404" cy="214" r="9"/>
+                    </g>
+                    <circle cx="238" cy="88" r="5" fill="#66f6ce"/>
+                    <g fill="#f2f6ff" font-size="17" text-anchor="middle" font-family="monospace">
+                        <text x="72" y="296">Camp</text><text x="238" y="56">Mill × 2</text><text x="404" y="250">Village</text>
+                    </g>
+                </svg>
+                <figcaption>Fig. 04 / Fictional quest route</figcaption>
+            </figure>
+        </section>
+        <section class="grid" id="route">
+            <div>
+                <small>01 / Quest tracking</small>
+                <h2>One trip to the mill</h2>
+                <p>Imagine two quests send you to the same mill. You need to collect grain and repair the wheel. A third quest is already complete, so you can hand it in at the village.</p>
+                <p>Change the quest status to see what happens when both jobs at the mill are done.</p>
+            </div>
+            <article>
+                <small>Illustration · Sample data</small>
+                <h3>Next stop</h3>
+                <fieldset class="route-choice">
+                    <legend>Jobs at the mill</legend>
+                    <input type="radio" name="jobs" id="active" checked>
+                    <label for="active">In progress</label>
+                    <input type="radio" name="jobs" id="done">
+                    <label for="done">Complete</label>
+                    <div class="answer current">2 objectives · 1 hand-in<strong>Mill → Village</strong>Finish both jobs in one visit before returning to the village.</div>
+                    <div class="answer past">0 objectives · 3 hand-ins<strong>Village</strong>All three quests are ready to hand in at the village. There’s no reason to visit the mill again.</div>
+                </fieldset>
+            </article>
+        </section>
+        <section>
+            <small>02 / Development</small>
+            <h2>What the map can tell us</h2>
+            <div class="grid">
+                <article>
+                    <h3>From quest log to route</h3>
+                    <p>The add-on reads the active quest log and looks up locations through QuestieDB. Where coordinates can be compared, it estimates a visiting order using straight-line distances. Mountains, water and transport can change the actual journey.</p>
+                </article>
+                <article>
+                    <h3>When a location is missing</h3>
+                    <p>A zone can cover a whole valley. If that’s all the data tells us, placing a precise marker would be misleading. I’m working on how to show those area hints and flag objectives whose location is still unknown.</p>
+                </article>
+            </div>
+            <div class="links"><a class="button" href="index.html#contact">Ask about the add-on →</a><a href="index.html#projects">Back to projects</a></div>
+        </section>
+    </main>
+    <footer>© Ricardo Gomes <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

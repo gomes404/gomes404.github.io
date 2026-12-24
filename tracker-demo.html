@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://dex-portfolio.gomes404-github-io.workers.dev; form-action 'none'; base-uri 'none'">
+<title>UK Tax Tracker | Interactive demo</title>
+<link rel="stylesheet" href="tracker.css">
+<script defer src="tracker.js"></script>
+    <script defer src="guide.js"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="logo"><h1>Tax Tracker</h1><p>UK Sole Trader · Browser demo</p></div>
+  <button class="btn btn-sm" id="toggle" aria-controls="tools" aria-expanded="false">Desktop previews</button>
+  <nav id="tools" aria-label="Tracker">
+<div class="nav-group">Weekly</div>
+<a class="nav-item" href="#log">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    Log Income
+  </a>
+<button type="button" class="nav-item" data-preview="expenses" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg>
+    Expenses &amp; Receipts
+  <svg class="lock" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></button>
+<div class="nav-group">Tools</div>
+<button type="button" class="nav-item" data-preview="depreciation" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8zM5.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM18.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+    Vehicle Depreciation
+  <svg class="lock" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></button>
+<button type="button" class="nav-item" data-preview="vat" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l9-4 9 4v6c0 5.25-4.5 9-9 9S3 17.25 3 12V6z"/></svg>
+    VAT Calculator
+  <svg class="lock" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></button>
+<div class="nav-group">Records</div>
+<button type="button" class="nav-item" data-preview="bills" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    Monthly Bills
+  <svg class="lock" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></button>
+<a class="nav-item" href="#history">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    Income History
+  </a>
+<a class="nav-item" href="#invoices">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg>
+    Invoices
+  </a>
+<button type="button" class="nav-item" data-preview="payments" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6"/><path d="M7 10V6a5 5 0 0 1 10 0v4"/><line x1="12" y1="15" x2="12" y2="15"/></svg>
+    Payments on Account
+  <svg class="lock" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></button>
+<button type="button" class="nav-item" data-preview="cashflow" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 7 6 13 20 21 4"/></svg>
+    Cashflow
+  <svg class="lock" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></button>
+<button type="button" class="nav-item" data-preview="sa103" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10"/></svg>
+    SA103
+  <svg class="lock" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></button>
+<button type="button" class="nav-item" data-preview="summary" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+    Year Summary
+  <svg class="lock" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></button>
+<div class="nav-group">Config</div>
+<button type="button" class="nav-item" data-preview="settings" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    Settings
+  <svg class="lock" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></button></nav>
+</aside>
+<main class="main">
+  <div class="toolbar">
+    <a href="uk-tax-tracker.html" class="btn btn-sm">← Back to project</a>
+    <button class="btn btn-sm" id="reset">Reset sample data</button>
+  </div>
+  <div class="info">Try Log Income, Income History and Invoices. Select a locked tool to preview the desktop app. Use fictional details only. Changes disappear on reload. <a href="uk-tax-tracker.html#progress">What else is in the desktop app?</a></div>
+  <noscript>Enable JavaScript to try the demo.</noscript>
+  <div id="message" role="status"></div>
+  <section class="pane" id="pane-log">
+    <div class="ph"><h2>Log Income</h2><p>Change this week’s figures to estimate how much to set aside. Only add income you haven’t already recorded through an invoice.</p></div>
+    <div class="g2">
+      <form class="card" id="income" autocomplete="off">
+        <div class="card-hd">This week · 2026/27</div>
+        <div class="f"><label for="gross">Gross income (£)</label><input type="number" id="gross" required min="0.01" max="9999999" step="0.01" value="800"></div>
+        <div class="f"><label for="cost">Allowable business expenses (£)</label><input type="number" id="cost" min="0" max="9999999" step="0.01" value="100"></div>
+        <div class="f"><label for="notes">Notes</label><input type="text" id="notes" maxlength="60" placeholder="Optional"></div>
+        <button class="btn btn-p btn-w">+ Add to History</button>
+      </form>
+      <div id="estimate" aria-live="polite">
+        <div class="card">
+          <div class="card-hd">Profit breakdown</div>
+          <div class="g2">
+            <div class="m"><div class="m-lbl">Gross income</div><div class="m-val" id="m-gross"></div></div>
+            <div class="m green"><div class="m-lbl">Allowable expenses</div><div class="m-val" id="m-exp"></div></div>
+            <div class="m blue"><div class="m-lbl">Taxable profit</div><div class="m-val" id="m-profit"></div></div>
+            <div class="m purple"><div class="m-lbl">Tax + NI</div><div class="m-val" id="m-aside"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd">Set aside this week · Tax + NI only</div>
+          <div class="br">
+            <span class="br-lbl">Income Tax</span>
+            <div class="br-track"><div class="br-fill" id="b-tax"></div></div>
+            <span class="br-amt" id="v-tax"></span><span class="br-pct" id="p-tax"></span>
+          </div>
+          <div class="br">
+            <span class="br-lbl">Nat. Insurance</span>
+            <div class="br-track"><div class="br-fill" id="b-ni"></div></div>
+            <span class="br-amt" id="v-ni"></span><span class="br-pct" id="p-ni"></span>
+          </div>
+          <div class="div"></div>
+          <div class="sum-row"><span class="lbl">Left before bills</span><span class="val" id="m-keep"></span></div>
+          <p id="aside-note"></p>
+          <p class="info">This estimate excludes bills. The <a href="uk-tax-tracker.html#weekly-budget">desktop app</a> also sets aside a weekly share of recurring bills.</p>
+          <a href="#history" class="btn btn-sm">View Income History →</a>
+        </div>
+      </div>
+    </div>
+    <div class="info">Illustration for sole traders in England, Wales and Northern Ireland, 2026/27. Assumes the same weekly profit for 52 weeks, no other income and standard allowances. Excludes VAT, pensions, student loans and payments on account. Monthly bills are separate from this estimate. See GOV.UK for <a href="https://www.gov.uk/income-tax-rates">Income Tax</a> and <a href="https://www.gov.uk/self-employed-national-insurance-rates">Class 4 National Insurance</a>.</div>
+  </section>
+  <section class="pane" id="pane-invoices">
+    <div class="ph"><h2>Invoices</h2><p>Create an invoice or mark one as paid to update Income History.</p></div>
+    <div class="g2">
+      <form class="card" id="invoice" autocomplete="off">
+        <div class="card-hd">Create invoice</div>
+      <div class="f"><label for="inv-date">Date</label><input type="date" id="inv-date" required/></div>
+      <div class="f"><label for="inv-num">Invoice number</label><input type="text" maxlength="60" id="inv-num" placeholder="INV-001"/></div>
+      <div class="f"><label for="inv-client">Client</label><input type="text" maxlength="60" id="inv-client" placeholder="Client name"/></div>
+      <div class="f"><label for="inv-amount">Amount (inc. VAT)</label><div class="pfx" data-p="£"><input type="number" id="inv-amount" required placeholder="0.00" min="0.01" step="0.01" max="9999999"/></div></div>
+      <div class="f"><label for="inv-vat">VAT</label><div class="pfx" data-p="£"><input type="number" id="inv-vat" placeholder="0.00" min="0" step="0.01" max="9999999"/></div></div>
+      <div class="f"><label for="inv-notes">Notes</label><input type="text" maxlength="60" id="inv-notes" placeholder="Optional"/></div>
+
+        <button class="btn btn-p btn-w">+ Create invoice</button>
+      </form>
+      <div class="card">
+        <div class="card-hd" id="outstanding"></div>
+        <div id="invoices-list"></div>
+        <div class="div"></div>
+        <a class="btn btn-p" href="#history">View income history →</a>
+      </div>
+    </div>
+  </section>
+  <section class="pane" id="pane-history">
+    <div class="ph"><h2>Income History</h2><p>Weekly entries and paid invoices appear here. Deleting a demo invoice also removes its payment.</p></div>
+    <div class="card"><div class="card-hd" id="total"></div><div id="history-list"></div><br><a class="btn" href="#invoices">Manage invoices →</a></div>
+  </section>
+</main>
+</div>
+<dialog id="preview" aria-labelledby="preview-title" aria-describedby="preview-description">
+  <div class="toolbar"><span class="badge bg-blue">Desktop preview · Sample data</span>
+    <form method="dialog"><button class="btn btn-sm" autofocus>Close ×</button></form>
+  </div>
+  <h2 id="preview-title"></h2>
+  <p id="preview-description"></p>
+  <img id="preview-image" width="1024" height="680" alt="">
+  <div class="actions"><a class="btn btn-p" href="index.html#contact">Ask about the desktop app →</a>
+    <a id="full-image" class="btn" target="_blank" rel="noopener">Full size ↗</a>
+  </div>
+</dialog>
+</body>
+</html>

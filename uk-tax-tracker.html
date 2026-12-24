@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Tax Tracker | Ricardo Gomes</title>
+    <meta name="description" content="Explore UK Tax Tracker, a desktop app for UK sole traders. Try logging income and creating invoices in the browser demo.">
+    <link rel="icon" type="image/jpeg" href="Images/Ricardo-Gomes.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project.css">
+    <script defer src="guide.js"></script>
+</head>
+<body id="top">
+    <header>
+        <nav aria-label="Main">
+            <a class="logo" href="index.html" aria-label="Ricardo Gomes home">RG<span>.</span></a>
+            <a href="index.html#projects">← Projects</a>
+            <a class="outline" href="index.html#contact">Contact ↗</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div>
+                <small>Desktop app · In development</small>
+                <h1>UK Tax<br>Tracker<span>.</span></h1>
+                <p class="lead">A client has just paid an invoice. How much of that money needs to stay in the bank?</p>
+                <p>UK Tax Tracker helps UK sole traders record income and expenses, estimate how much to set aside for tax and see how upcoming bills could affect their cash flow.</p>
+                <div class="links">
+                    <a class="button" href="tracker-demo.html">Try the program →</a>
+                    <a href="#progress">Desktop features ↓</a>
+                </div>
+            </div>
+            <figure>
+                <svg viewBox="0 0 480 360" role="img" aria-label="Illustrative forecast after payment. At £300 net per week the projected balance rises from zero to £3,600 over 12 weeks.">
+                    <defs>
+                        <linearGradient id="balance" x2="0" y2="1">
+                            <stop stop-color="#66f6ce"/>
+                            <stop offset="1" stop-color="#2982e0" stop-opacity=".45"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="14" y="19" width="452" height="322" rx="16" fill="#101a27" stroke="#314456"/>
+                    <g fill="#abb9ca" font-family="Consolas, monospace" font-size="14">
+                        <text x="38" y="57" letter-spacing="1">PROJECTED BALANCE</text>
+                        <text x="38" y="105" fill="#f2f6ff" font-family="Segoe UI, sans-serif" font-weight="bold" font-size="42">£3,600</text>
+                        <text x="440" y="101" text-anchor="end" fill="#66f6ce">+£300 / week</text>
+                        <text x="38" y="316">Week 1</text>
+                        <text x="440" y="316" text-anchor="end">Week 12</text>
+                    </g>
+                    <path d="M40 141H438M40 189H438M40 237H438M40 285H438" stroke="#304052" stroke-dasharray="4 4"/>
+                    <g stroke="url(#balance)" stroke-width="22">
+                        <path d="M52 285V273 M86 285V261 M120 285V249 M154 285V237 M188 285V225 M222 285V213 M256 285V201 M290 285V189 M324 285V177 M358 285V165 M392 285V153 M426 285V141"/>
+                    </g>
+                </svg>
+                <figcaption>Fig. 03 &nbsp; / &nbsp; Sample forecast · Paid</figcaption>
+            </figure>
+        </section>
+        <section id="progress">
+            <small>01 / Beyond the demo</small>
+            <h2>Inside the desktop app</h2>
+            <p class="intro">The browser demo lets you estimate a weekly tax reserve, manage invoices and review income. The desktop app projects cash flow over 12 weeks, keeps your records between sessions and brings them together at the end of the tax year.</p>
+            <div class="grid">
+                <article>
+                    <small>Desktop only</small>
+                    <h3>Where did the money go?</h3>
+                    <p>Record business expenses by category, attach receipt photos and see how the deductions affect weekly profit. A separate vehicle tool estimates depreciation and accounts for business use.</p>
+                </article>
+                <article>
+                    <small>Desktop only</small>
+                    <h3 id="weekly-budget">How much can I spend this week?</h3>
+                    <p>When you log income, the desktop app adds a weekly share of recurring bills to your tax reserve. You can see how much to put aside for both and what’s left to spend.</p>
+                    <p>Separate tools let you compare net and gross VAT amounts and track savings towards upcoming Payments on Account.</p>
+                </article>
+                <article>
+                    <small>Desktop only</small>
+                    <h3>Getting ready for Self Assessment</h3>
+                    <p>Choose a tax year to review income and expenses together. The SA103 view groups totals for self-employment reporting, and CSV exports make it easier to share records with an accountant.</p>
+                </article>
+                <article>
+                    <small>In development</small>
+                    <h3>Reading receipts automatically</h3>
+                    <p>Receipt photos can be uploaded, but the details still need to be entered by hand. The aim is to read the date, amount and VAT on the device so users can check the figures before saving.</p>
+                </article>
+            </div>
+            <div class="links">
+                <a class="button" href="index.html#contact">Ask about the desktop app →</a>
+                <a href="tracker-demo.html">Try the browser demo →</a>
+                <a href="index.html#projects">Back to projects</a>
+            </div>
+        </section>
+    </main>
+    <footer>© Ricardo Gomes <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

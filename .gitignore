@@ -1,0 +1,19 @@
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.vs/
+
+# Keep server code and local tools out of the public Pages repository.
+/worker/
+/preview.mjs
+
+# Private documents and credentials
+*.pdf
+*.docx
+generate_cv.py
+*.pem
+*.key
+*.pfx
+*.p12

@@ -1,0 +1,34 @@
+﻿main { padding: 48px 0 68px; }
+h1 { font-size: clamp(36px,5vw,64px); line-height:1.06; letter-spacing:-.055em; margin-bottom:12px; }
+main > p { max-width: 76ch; font-size:16px; }
+.workspace { display:grid; grid-template-columns: 1.85fr 1fr; gap:22px; margin-top:32px; }
+#scenarios { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+#scenarios [aria-pressed="true"] { background:var(--mint); color:#081c1b; border-color:var(--mint); }
+#prompt.setting { background:none; border-left:2px solid #516172; max-width:none; margin-left:0; padding:0 0 0 14px; color:var(--grey); }
+@media(max-width:480px) { #scenarios button { font-size:13px; padding:11px 8px; } }
+article, aside { padding:clamp(20px,3vw,36px); }
+aside { border:1px solid var(--line); border-radius:14px; background:radial-gradient(ellipse at top right,#123138,transparent 75%); }
+.bar, #conversation, #actions { width:100%; }
+.bar, #actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.bar { justify-content:space-between; }
+small { font-size:11px; }
+small::before { width:16px; margin-right:8px; }
+button { font:600 14px "Segoe UI",sans-serif; cursor:pointer; color:inherit; background:transparent; border:1px solid #516172; border-radius:7px; padding:11px 15px; }
+#reset { border:0; padding:6px 0; color:var(--grey); }
+button:hover, #reset:hover, b, dt { color:var(--mint); }
+h2 { font-size:clamp(26px,3vw,36px); margin:26px 0; }
+#prompt { background:#20334a; margin:0 0 24px auto; padding:14px 18px; border-radius:14px 14px 2px 14px; color:#eef5ff; max-width:85%; }
+.reply { display:grid; grid-template-columns:58px 1fr; gap:12px; margin-bottom:32px; }
+.reply[hidden] { display:none; }
+svg { width:100%; }
+.reply p { margin:4px 0; color:inherit; }
+#actions { margin-top:auto; }
+dt { font:14px Consolas,monospace; margin-top:24px; }
+dd { margin-top:6px; color:inherit; }
+aside p { font-size:15px; border-top:1px solid var(--line); padding-top:18px; margin:24px 0; }
+@media(max-width:850px) {
+    .workspace { grid-template-columns:1fr; }
+    main { padding-top:26px; }
+    .reply { grid-template-columns:40px 1fr; }
+    #prompt { max-width:95%; }
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dex | Ricardo Gomes</title>
+    <meta name="description" content="A look at Dex, Ricardo Gomes’s private AI companion project, and the challenge of remembering the past while keeping up with change.">
+    <link rel="icon" type="image/jpeg" href="Images/Ricardo-Gomes.jpeg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project.css">
+    <script defer src="guide.js"></script>
+</head>
+<body id="top">
+    <header>
+        <nav aria-label="Main">
+            <a class="logo" href="index.html" aria-label="Ricardo Gomes home">RG<span>.</span></a>
+            <a href="index.html#projects">← Projects</a>
+            <a class="outline" href="index.html#contact">Contact ↗</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <div>
+                <small>Private project · In development</small>
+                <h1>Dex<span>.</span></h1>
+                <p class="lead">What makes an AI companion feel like the same individual over time?</p>
+                <p>Dex explores how a companion could learn from experience, develop its own personality and carry that history with it, even as the devices and AI models it uses change.</p>
+                <div class="links">
+                    <a class="button" href="dex-demo.html">Try the simulation →</a>
+                    <a href="#progress">Project status</a>
+                </div>
+            </div>
+            <figure aria-hidden="true">
+                <svg viewBox="0 0 480 420" fill="none">
+                    <defs>
+                        <linearGradient id="thread" x2="1" y2="1">
+                            <stop stop-color="#66f6ce"/>
+                            <stop offset="1" stop-color="#438cf4"/>
+                        </linearGradient>
+                        <radialGradient id="light">
+                            <stop stop-color="#d9fff9"/>
+                            <stop offset=".12" stop-color="#66f6ce"/>
+                            <stop offset="1" stop-color="#089dbb" stop-opacity="0"/>
+                        </radialGradient>
+                        <g id="orbit" stroke="url(#thread)" stroke-width=".85">
+                            <ellipse rx="192" ry="74"/>
+                            <ellipse rx="192" ry="74" transform="rotate(3)"/>
+                            <ellipse rx="192" ry="74" transform="rotate(6)"/>
+                            <ellipse rx="192" ry="74" transform="rotate(9)"/>
+                            <ellipse rx="192" ry="74" transform="rotate(12)"/>
+                        </g>
+                        <g id="arc">
+                            <use href="#orbit"/>
+                            <use href="#orbit" transform="rotate(15)"/>
+                            <use href="#orbit" transform="rotate(30)"/>
+                            <use href="#orbit" transform="rotate(45)"/>
+                        </g>
+                    </defs>
+                    <g transform="translate(240 210)">
+                        <circle r="110" fill="url(#light)"/>
+                        <use href="#arc"/>
+                        <use href="#arc" transform="rotate(60)"/>
+                        <use href="#arc" transform="rotate(120)"/>
+                        <circle r="36" stroke="#66f6ce" opacity=".42"/>
+                        <circle r="8" fill="#edfffb"/>
+                    </g>
+                </svg>
+                <figcaption>Fig. 02 &nbsp; / &nbsp; Continuity</figcaption>
+            </figure>
+        </section>
+        <section class="grid" id="memory">
+            <div>
+                <small>01 / Memory</small>
+                <h2>When facts change</h2>
+                <p>A weekly meeting moves from Tuesday to Thursday. Keeping both dates makes sense. The hard part is knowing which one answers the question.</p>
+                <p>That’s one of the problems I’m working on with Dex. An old memory can be the wrong answer today and still be exactly what someone wants to recall tomorrow.</p>
+            </div>
+            <article>
+                <small>Illustration · Sample data</small>
+                <h3>One meeting, two dates</h3>
+                <p>In March, the team met on Tuesdays. In April, they moved the meeting to Thursdays.</p>
+                <fieldset>
+                    <legend>Which schedule should Dex recall?</legend>
+                    <input type="radio" name="schedule" id="now" checked>
+                    <label for="now">Current</label>
+                    <input type="radio" name="schedule" id="then">
+                    <label for="then">In March</label>
+                    <div class="answer current">When does the team meet?<strong>Thursday</strong></div>
+                    <div class="answer past">When did the team meet in March?<strong>Tuesday</strong></div>
+                </fieldset>
+            </article>
+        </section>
+        <section id="progress">
+            <small>02 / Project status</small>
+            <h2>Where Dex stands</h2>
+            <div class="grid">
+                <article>
+                    <small>Working prototype</small>
+                    <h3>Voice and memory on a PC</h3>
+                    <p>The desktop prototype can transcribe speech locally, read text aloud and keep memories between sessions. It can preserve conflicting information so an earlier account survives a correction.</p>
+                    <p>I use automated tests to check how changes affect which memories Dex retrieves.</p>
+                </article>
+                <article>
+                    <small>Long-term goals</small>
+                    <h3>Continuity across devices</h3>
+                    <p>The aim is for a conversation to move from a computer to a phone or smart glasses without losing context. Each device could give Dex a different way to sense its surroundings.</p>
+                    <p>To save space, Dex would decide which memories to condense and keep enough detail to recognise a topic if it comes up again.</p>
+                </article>
+            </div>
+            <div class="links">
+                <a class="button" href="index.html#contact">Ask me about Dex →</a>
+                <a href="dex-demo.html">Try the simulation →</a>
+            </div>
+        </section>
+    </main>
+    <footer>© Ricardo Gomes <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
