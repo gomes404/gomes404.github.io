@@ -10,6 +10,11 @@ const date = (daysAgo = 0) => {
 };
 let invoices, sequence, entries;
 
+function trackDemo(action) {
+    window.trackPortfolio?.('tax_demo_use');
+    window.trackPortfolio?.(action);
+}
+
 // 2026/27, England, Wales and Northern Ireland. Inputs and outputs in pence.
 function estimateWeek(gross, expenses) {
     const profit = gross - expenses;
@@ -102,6 +107,7 @@ function render() {
         add(actions, 'span', 'badge ' + (i.paid ? 'bg-green' : 'bg-amber'), i.paid ? 'Paid ' + i.paid : 'Outstanding');
         if (!i.paid) add(actions, 'button', 'btn btn-sm btn-g', 'Mark paid').onclick = () => {
             i.paid = date();
+            trackDemo('tax_invoice_paid');
             i.logged = Date.now();
             render();
             message(money(i.amount) + ' logged in Income History.');
@@ -134,6 +140,7 @@ el('income').onsubmit = event => {
     const {tax,ni} = estimateWeek(amount, cost);
     entries.unshift({amount, cost, reserve:tax + ni, paid:date(), logged:Date.now(),
         name:el('notes').value.trim() || 'Weekly income'});
+    trackDemo('tax_income_logged');
     el('gross').value = '';
     el('notes').value = '';
     el('cost').value = '';
@@ -154,6 +161,7 @@ el('invoice').onsubmit = event => {
         client:el('inv-client').value.trim(), notes:el('inv-notes').value.trim(),
         date:el('inv-date').value, amount, vat});
     sequence++;
+    trackDemo('tax_invoice_created');
     clearInvoice();
     render();
     message('Invoice created. Mark it paid to record the income.');
@@ -197,6 +205,7 @@ for (const button of document.querySelectorAll('[data-preview]')) {
         el('preview-image').alt = title + ' in the desktop app with fictional data';
         el('full-image').href = el('preview-image').src = 'Images/tracker/' + key + '.png';
         dialog.showModal();
+        trackDemo('tax_feature_preview');
         dialog.scrollTop = 0;
     };
 }

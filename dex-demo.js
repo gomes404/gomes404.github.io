@@ -129,3 +129,8 @@ for (const button of byId('scenarios').children) {
 }
 byId('reset').onclick = () => select(current);
 select('initiative', false);
+for (const id of ['scenarios', 'actions']) {
+    byId(id).addEventListener('click', event => {
+        if (event.target.closest('button')) window.trackPortfolio?.('dex_demo_use');
+    }, true);
+}

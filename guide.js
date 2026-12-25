@@ -119,6 +119,7 @@
         if (!question || active || !state.language) return;
         const controller = new AbortController();
         active = controller;
+        window.trackPortfolio?.('dex_question');
         const turn = [question, ''];
         state.messages.push(turn);
         state.messages = state.messages.slice(-20);
@@ -141,6 +142,7 @@
             if (active !== controller) return;
             state.questions = questions;
             turn[1] = answer;
+            if (answer) window.trackPortfolio?.('dex_reply');
         } catch {
             const fallback = (pt() ? ptFacts : facts)[question];
             turn[1] = typeof fallback === 'string'
@@ -163,7 +165,7 @@
             input.focus();
         };
     }
-    launch.onclick = () => { display(true); save(); (state.language ? input : languages.firstElementChild).focus(); };
+    launch.onclick = () => { window.trackPortfolio?.('dex_chat_open'); display(true); save(); (state.language ? input : languages.firstElementChild).focus(); };
     find('#minimise').onclick = () => { display(false); save(); launch.focus(); };
     root.addEventListener('keydown', event => {
         if (event.key === 'Escape' && state.open) find('#minimise').click();
